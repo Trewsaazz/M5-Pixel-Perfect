@@ -22,7 +22,7 @@ export function iniciarLector(lector) {
     boton.type = 'button'
     boton.textContent = dato.codigo
     boton.className =
-      'rounded-boton border border-white/20 px-3 py-1.5 font-lcd text-niebla hover:border-fosforo aria-pressed:border-fosforo aria-pressed:bg-fosforo aria-pressed:text-pantalla'
+      'rounded-boton border border-white/20 px-2 py-1.5 font-lcd text-sm text-niebla hover:border-fosforo aria-pressed:border-fosforo aria-pressed:bg-fosforo aria-pressed:text-pantalla sm:px-3 sm:text-base'
     boton.setAttribute('aria-pressed', String(indice === 0))
     boton.addEventListener('click', () => mostrar(indice))
     grupo.append(boton)
