@@ -7,3 +7,6 @@ import '@fontsource/barlow-condensed/700.css'
 import '@fontsource/share-tech-mono/400.css'
 
 import './style.css'
+import { iniciarTema } from './tema.js'
+
+iniciarTema(document.querySelector('#boton-tema'))
