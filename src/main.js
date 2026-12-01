@@ -8,5 +8,7 @@ import '@fontsource/share-tech-mono/400.css'
 
 import './style.css'
 import { iniciarTema } from './tema.js'
+import { iniciarLector } from './lector.js'
 
 iniciarTema(document.querySelector('#boton-tema'))
+iniciarLector(document.querySelector('#lector'))
