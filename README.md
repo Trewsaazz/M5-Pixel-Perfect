@@ -53,6 +53,7 @@ Las clases sin prefijo son las de móvil (diseñado para 360 px) y los prefijos 
 
 - Flex para lo que es una fila o una columna de elementos: la cabecera, los botones de la portada, la franja de compatibilidad, la ficha de precio con su lista y la línea de cada pregunta.
 - Grid para lo que es una retícula en dos dimensiones o con columnas proporcionales: la portada (`lg:grid-cols-[1.1fr_1fr]`), los tres pasos, el reparto 7 + 5 de la sección de lecturas en un grid de 12 columnas, los datos de compatibilidad y las preguntas (1/3 + 2/3).
+- Los botones de códigos del lector son el único sitio que cambia de sistema: en móvil van en un grid de 4 columnas iguales para que quepan en una fila a 360 px, y desde `sm` pasan a flex porque ya sobra espacio.
 - No hay `position: absolute` para maquetar. El único es el enlace «Saltar al contenido», que solo aparece al recibir el foco con el teclado.
 
 ### Modo oscuro
