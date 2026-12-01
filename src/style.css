@@ -15,8 +15,12 @@
   /* Escala de títulos (el cuerpo usa la escala de Tailwind) */
   --text-portada: 3rem;
   --text-portada--line-height: 0.95;
+  --text-portada-xl: 5rem;
+  --text-portada-xl--line-height: 0.92;
   --text-titular: 2.25rem;
   --text-titular--line-height: 1;
+  --text-titular-xl: 3rem;
+  --text-titular-xl--line-height: 1;
 
   /* Tema claro: papel de hoja de taller y tinta azul marino */
   --color-papel: #e8edf2;

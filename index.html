@@ -3,10 +3,92 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ralentí se enchufa al puerto OBD de tu coche y te explica en el móvil qué significa el testigo del motor." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Ralentí · El testigo del motor, explicado</title>
   </head>
   <body>
-    <h1 class="text-3xl font-bold p-4">Ralentí</h1>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-boton focus:bg-ambar focus:px-4 focus:py-2 focus:font-semibold focus:text-tinta">Saltar al contenido</a>
+
+    <!-- Cabecera: una fila flex; los enlaces solo aparecen desde md porque en móvil se navega haciendo scroll -->
+    <header class="border-b border-tinta/10">
+      <div class="mx-auto flex max-w-pagina items-center justify-between gap-4 px-margen py-4">
+        <a href="#inicio" class="flex items-center gap-2 font-display text-2xl font-bold tracking-tight">
+          <span class="grid size-8 place-items-center rounded-boton bg-ambar text-tinta">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10v5M4 12.5h2M6 9h3l1-2h4l1 2h2l2 2h2v5h-2l-2 2H9l-3-3V9z" />
+            </svg>
+          </span>
+          Ralentí
+        </a>
+
+        <nav aria-label="Principal" class="hidden md:block">
+          <ul class="flex gap-8 font-medium">
+            <li><a href="#pasos" class="hover:text-carbono">Cómo funciona</a></li>
+            <li><a href="#lecturas" class="hover:text-carbono">Qué te dice</a></li>
+            <li><a href="#precio" class="hover:text-carbono">Precio</a></li>
+            <li><a href="#preguntas" class="hover:text-carbono">Preguntas</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="#precio" class="rounded-boton bg-carbono px-4 py-2 font-semibold text-white hover:bg-carbono-hondo">Reservar</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- Hero: una columna en móvil; desde lg, grid de dos columnas con el lector a la derecha -->
+      <section id="inicio" class="mx-auto grid max-w-pagina gap-12 px-margen pt-10 pb-seccion md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:pb-seccion-lg">
+        <div>
+          <h1 class="font-display text-portada font-bold text-balance md:text-portada-xl">Ese testigo naranja, explicado en castellano.</h1>
+          <p class="mt-6 max-w-texto text-lg text-tinta-suave md:text-xl">
+            Ralentí se enchufa al puerto OBD de tu coche y te dice en el móvil qué le pasa, cuánta prisa corre y cuánto suele costar arreglarlo. Antes de ir al taller, no después.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#precio" class="rounded-boton bg-carbono px-5 py-3 text-lg font-semibold text-white hover:bg-carbono-hondo">Reservar por 49 €</a>
+            <a href="#pasos" class="rounded-boton border-2 border-tinta px-5 py-3 text-lg font-semibold hover:bg-tinta hover:text-papel">Ver cómo funciona</a>
+          </div>
+          <p class="mt-6 text-tinta-suave">Funciona con coches de gasolina desde 2001 y diésel desde 2004.</p>
+        </div>
+
+        <!-- El lector: el elemento con más personalidad de la página. Es un aparato, así que se ve oscuro en los dos temas -->
+        <aside aria-labelledby="lector-titulo" class="rounded-aparato bg-pantalla p-5 text-niebla shadow-aparato md:p-7">
+          <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="grid size-9 place-items-center rounded-full bg-ambar text-tinta">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10v5M4 12.5h2M6 9h3l1-2h4l1 2h2l2 2h2v5h-2l-2 2H9l-3-3V9z" />
+                </svg>
+              </span>
+              <h2 id="lector-titulo" class="font-medium">Lectura de ejemplo</h2>
+            </div>
+            <p class="text-sm text-niebla-suave">Seat León 1.6 de 2008</p>
+          </div>
+
+          <div class="py-6">
+            <p class="font-lcd text-6xl tracking-wider text-fosforo md:text-7xl">P0171</p>
+            <h3 class="mt-4 font-display text-2xl font-semibold text-white">Mezcla demasiado pobre</h3>
+            <p class="mt-2 text-niebla-suave">Al motor le entra más aire del que espera. Lo más habitual es un manguito de vacío agrietado o el caudalímetro sucio.</p>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+            <div>
+              <dt class="text-sm text-niebla-suave">Prisa</dt>
+              <dd class="mt-1 flex items-center gap-2 font-semibold text-pronto-claro">
+                <span class="size-2.5 shrink-0 rounded-full bg-current" aria-hidden="true"></span>
+                En unas semanas
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm text-niebla-suave">En el taller suele costar</dt>
+              <dd class="mt-1 font-semibold text-white">De 40 a 250 €</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+    </main>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
