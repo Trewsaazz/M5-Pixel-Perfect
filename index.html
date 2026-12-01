@@ -3,10 +3,252 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ralentí se enchufa al puerto OBD de tu coche y te explica en el móvil qué significa el testigo del motor." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Ralentí · El testigo del motor, explicado</title>
   </head>
   <body>
-    <h1 class="text-3xl font-bold p-4">Ralentí</h1>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-boton focus:bg-ambar focus:px-4 focus:py-2 focus:font-semibold focus:text-tinta">Saltar al contenido</a>
+
+    <!-- Cabecera: una fila flex; los enlaces solo aparecen desde md porque en móvil se navega haciendo scroll -->
+    <header class="border-b border-tinta/10">
+      <div class="mx-auto flex max-w-pagina items-center justify-between gap-4 px-margen py-4">
+        <a href="#inicio" class="flex items-center gap-2 font-display text-2xl font-bold tracking-tight">
+          <span class="grid size-8 place-items-center rounded-boton bg-ambar text-tinta">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10v5M4 12.5h2M6 9h3l1-2h4l1 2h2l2 2h2v5h-2l-2 2H9l-3-3V9z" />
+            </svg>
+          </span>
+          Ralentí
+        </a>
+
+        <nav aria-label="Principal" class="hidden md:block">
+          <ul class="flex gap-8 font-medium">
+            <li><a href="#pasos" class="hover:text-carbono">Cómo funciona</a></li>
+            <li><a href="#lecturas" class="hover:text-carbono">Qué te dice</a></li>
+            <li><a href="#precio" class="hover:text-carbono">Precio</a></li>
+            <li><a href="#preguntas" class="hover:text-carbono">Preguntas</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="#precio" class="rounded-boton bg-carbono px-4 py-2 font-semibold text-white hover:bg-carbono-hondo">Reservar</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- Hero: una columna en móvil; desde lg, grid de dos columnas con el lector a la derecha -->
+      <section id="inicio" class="mx-auto grid max-w-pagina gap-12 px-margen pt-10 pb-seccion md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:pb-seccion-lg">
+        <div>
+          <h1 class="font-display text-portada font-bold text-balance md:text-portada-xl">Ese testigo naranja, explicado en castellano.</h1>
+          <p class="mt-6 max-w-texto text-lg text-tinta-suave md:text-xl">
+            Ralentí se enchufa al puerto OBD de tu coche y te dice en el móvil qué le pasa, cuánta prisa corre y cuánto suele costar arreglarlo. Antes de ir al taller, no después.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#precio" class="rounded-boton bg-carbono px-5 py-3 text-lg font-semibold text-white hover:bg-carbono-hondo">Reservar por 49 €</a>
+            <a href="#pasos" class="rounded-boton border-2 border-tinta px-5 py-3 text-lg font-semibold hover:bg-tinta hover:text-papel">Ver cómo funciona</a>
+          </div>
+          <p class="mt-6 text-tinta-suave">Funciona con coches de gasolina desde 2001 y diésel desde 2004.</p>
+        </div>
+
+        <!-- El lector: el elemento con más personalidad de la página. Es un aparato, así que se ve oscuro en los dos temas -->
+        <aside aria-labelledby="lector-titulo" class="rounded-aparato bg-pantalla p-5 text-niebla shadow-aparato md:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="grid size-9 place-items-center rounded-full bg-ambar text-tinta">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10v5M4 12.5h2M6 9h3l1-2h4l1 2h2l2 2h2v5h-2l-2 2H9l-3-3V9z" />
+                </svg>
+              </span>
+              <h2 id="lector-titulo" class="font-medium">Lectura de ejemplo</h2>
+            </div>
+            <p class="text-sm text-niebla-suave">Seat León 1.6 de 2008</p>
+          </div>
+
+          <div class="py-6">
+            <p class="font-lcd text-6xl tracking-wider text-fosforo md:text-7xl">P0171</p>
+            <h3 class="mt-4 font-display text-2xl font-semibold text-white">Mezcla demasiado pobre</h3>
+            <p class="mt-2 text-niebla-suave">Al motor le entra más aire del que espera. Lo más habitual es un manguito de vacío agrietado o el caudalímetro sucio.</p>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+            <div>
+              <dt class="text-sm text-niebla-suave">Prisa</dt>
+              <dd class="mt-1 flex items-center gap-2 font-semibold text-pronto-claro">
+                <span class="size-2.5 shrink-0 rounded-full bg-current" aria-hidden="true"></span>
+                En unas semanas
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm text-niebla-suave">En el taller suele costar</dt>
+              <dd class="mt-1 font-semibold text-white">De 40 a 250 €</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <!-- Pasos: es una secuencia real, por eso va en una lista ordenada. Grid de 1 columna que pasa a 3 desde md -->
+      <section id="pasos" aria-labelledby="pasos-titulo" class="border-t border-tinta/10 bg-papel-hondo">
+        <div class="mx-auto max-w-pagina px-margen py-seccion lg:py-seccion-lg">
+          <h2 id="pasos-titulo" class="max-w-texto font-display text-titular font-bold md:text-titular-xl">Tres minutos en el aparcamiento</h2>
+          <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+            <li class="border-t-2 border-tinta pt-5">
+              <span class="font-display text-5xl font-bold text-carbono" aria-hidden="true">1</span>
+              <h3 class="mt-2 font-display text-2xl font-semibold">Enchúfalo</h3>
+              <p class="mt-2 text-tinta-suave">El puerto OBD está debajo del volante, casi siempre a la altura de las rodillas. No hacen falta herramientas.</p>
+            </li>
+            <li class="border-t-2 border-tinta pt-5">
+              <span class="font-display text-5xl font-bold text-carbono" aria-hidden="true">2</span>
+              <h3 class="mt-2 font-display text-2xl font-semibold">Empareja el móvil</h3>
+              <p class="mt-2 text-tinta-suave">Abre la app con el contacto puesto. Se conecta por Bluetooth y se queda guardado para la próxima vez.</p>
+            </li>
+            <li class="border-t-2 border-tinta pt-5">
+              <span class="font-display text-5xl font-bold text-carbono" aria-hidden="true">3</span>
+              <h3 class="mt-2 font-display text-2xl font-semibold">Lee el diagnóstico</h3>
+              <p class="mt-2 text-tinta-suave">Ralentí pide al coche sus códigos de avería y te los explica sin jerga de taller, con la prisa que corre cada uno.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Qué te dice: grid de 12 columnas desde lg para un reparto asimétrico 7 + 5 -->
+      <section id="lecturas" aria-labelledby="lecturas-titulo" class="mx-auto max-w-pagina px-margen py-seccion lg:py-seccion-lg">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <h2 id="lecturas-titulo" class="max-w-texto font-display text-titular font-bold md:text-titular-xl">Qué le pasa, en una frase. Y cuánta prisa corre.</h2>
+            <p class="mt-6 max-w-texto text-lg text-tinta-suave">
+              Cada código llega con una explicación corta y una de tres prisas. Así sabes si tienes que parar en el arcén o si puedes esperar al lunes para llamar al taller.
+            </p>
+            <dl class="mt-8 grid gap-4 sm:grid-cols-3">
+              <div class="border-l-4 border-urgente pl-4">
+                <dt class="font-display text-xl font-semibold text-urgente">Urgente</dt>
+                <dd class="mt-1 text-tinta-suave">Para en cuanto puedas. Seguir puede romper algo caro.</dd>
+              </div>
+              <div class="border-l-4 border-pronto pl-4">
+                <dt class="font-display text-xl font-semibold text-pronto">En unas semanas</dt>
+                <dd class="mt-1 text-tinta-suave">Pide cita. El coche anda, pero gasta más o pierde potencia.</dd>
+              </div>
+              <div class="border-l-4 border-espera pl-4">
+                <dt class="font-display text-xl font-semibold text-espera">Puede esperar</dt>
+                <dd class="mt-1 text-tinta-suave">Vigílalo. Si no vuelve a salir en un mes, se borra solo.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <ul class="flex flex-col gap-8 lg:col-span-5 lg:pt-3">
+            <li>
+              <h3 class="font-display text-2xl font-semibold">Cuánto suele costar</h3>
+              <p class="mt-2 text-tinta-suave">Un rango orientativo de lo que cobra un taller por esa avería, para que llegues sabiendo qué esperar del presupuesto.</p>
+            </li>
+            <li>
+              <h3 class="font-display text-2xl font-semibold">Cuándo toca la ITV y el aceite</h3>
+              <p class="mt-2 text-tinta-suave">Te avisa con un mes de margen de la ITV, el cambio de aceite y la correa de distribución, según los kilómetros que haces.</p>
+            </li>
+            <li>
+              <h3 class="font-display text-2xl font-semibold">Lo que gasta de verdad</h3>
+              <p class="mt-2 text-tinta-suave">El consumo real de cada trayecto, calculado con los datos del motor y no con el ordenador de a bordo.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Compatibilidad: franja en flex que pasa de columna a fila desde lg; los tres datos van en un grid porque son una tabla pequeña -->
+      <section id="compatible" aria-labelledby="compatible-titulo" class="bg-tinta text-papel">
+        <div class="mx-auto flex max-w-pagina flex-col gap-8 px-margen py-seccion lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <div class="max-w-texto">
+            <h2 id="compatible-titulo" class="font-display text-titular font-bold">¿Sirve para mi coche?</h2>
+            <p class="mt-4 text-lg text-papel/80">Todos los coches vendidos en Europa desde estos años llevan el mismo puerto OBD, así que lo más probable es que sí.</p>
+          </div>
+          <dl class="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:shrink-0">
+            <div>
+              <dt class="text-papel/80">Gasolina</dt>
+              <dd class="font-display text-titular font-bold text-ambar">desde 2001</dd>
+            </div>
+            <div>
+              <dt class="text-papel/80">Diésel</dt>
+              <dd class="font-display text-titular font-bold text-ambar">desde 2004</dd>
+            </div>
+            <div>
+              <dt class="text-papel/80">Eléctricos</dt>
+              <dd class="font-display text-titular font-bold">todavía no</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Precio: flex en columna que pasa a fila desde lg; la ficha tiene ancho fijo y el texto ocupa el resto -->
+      <section id="precio" aria-labelledby="precio-titulo" class="mx-auto max-w-pagina px-margen py-seccion lg:py-seccion-lg">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+          <div class="max-w-texto">
+            <h2 id="precio-titulo" class="font-display text-titular font-bold md:text-titular-xl">Un pago y listo. Sin suscripción.</h2>
+            <p class="mt-6 text-lg text-tinta-suave">
+              El lector cuesta 49 € y la app es gratis. Las explicaciones de los códigos se actualizan solas y no tendrás que pagar nada más por ellas.
+            </p>
+            <p class="mt-4 text-lg text-tinta-suave">
+              Una visita al taller solo para leer los códigos cuesta entre 30 y 60 €. Con la primera ya lo tienes casi amortizado.
+            </p>
+          </div>
+
+          <div class="w-full rounded-boton border-2 border-tinta p-6 md:p-8 lg:w-96 lg:shrink-0">
+            <p class="font-display text-portada font-bold">49 €</p>
+            <p class="mt-1 text-tinta-suave">IVA incluido. Envío en 48 horas a la península.</p>
+            <ul class="mt-6 flex flex-col gap-3 border-t border-tinta/15 pt-6">
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-ambar" aria-hidden="true"></span>El lector Ralentí</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-ambar" aria-hidden="true"></span>App para Android e iOS</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-ambar" aria-hidden="true"></span>Dos años de garantía</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-ambar" aria-hidden="true"></span>30 días para devolverlo</li>
+            </ul>
+            <a href="mailto:reservas@ralenti.example?subject=Reservar%20Ralent%C3%AD" class="mt-8 block rounded-boton bg-carbono px-5 py-3 text-center text-lg font-semibold text-white hover:bg-carbono-hondo">Reservar el mío</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas: <details> nativo, sin JavaScript. Grid de 1 columna que pasa a 1/3 + 2/3 desde lg -->
+      <section id="preguntas" aria-labelledby="preguntas-titulo" class="border-t border-tinta/10 bg-papel-hondo">
+        <div class="mx-auto grid max-w-pagina gap-8 px-margen py-seccion lg:grid-cols-3 lg:gap-16 lg:py-seccion-lg">
+          <h2 id="preguntas-titulo" class="font-display text-titular font-bold md:text-titular-xl">Preguntas</h2>
+          <div class="lg:col-span-2">
+            <details class="group border-b border-tinta/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+                ¿Puede estropear algo del coche?
+                <span class="text-2xl text-carbono transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-tinta-suave">No. Ralentí solo lee: pregunta al coche por sus códigos y sensores, igual que la máquina del taller, pero no cambia nada de la centralita.</p>
+            </details>
+            <details class="group border-b border-tinta/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+                ¿Gasta batería si lo dejo puesto?
+                <span class="text-2xl text-carbono transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-tinta-suave">Muy poca: se duerme a los cinco minutos de apagar el motor. Si el coche va a estar parado más de dos semanas, mejor desenchúfalo.</p>
+            </details>
+            <details class="group border-b border-tinta/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+                ¿Me ayuda con la ITV?
+                <span class="text-2xl text-carbono transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-tinta-suave">Te avisa si hay algún código activo antes de ir, para que no te pille por sorpresa. Arreglarlo sigue siendo cosa del taller.</p>
+            </details>
+            <details class="group border-b border-tinta/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+                ¿Y si con mi coche no funciona?
+                <span class="text-2xl text-carbono transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-tinta-suave">Tienes 30 días para devolverlo y te devolvemos los 49 €, sin preguntas.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-tinta/10">
+      <div class="mx-auto flex max-w-pagina flex-col gap-2 px-margen py-8 text-tinta-suave lg:flex-row lg:justify-between">
+        <p>Ralentí es un producto inventado para la misión M5 de Desarrollo Web I, U-tad 2026-27.</p>
+        <p>Hecho por Alberto Palazón Pieras.</p>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
