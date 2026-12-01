@@ -75,7 +75,7 @@
         </div>
 
         <!-- El lector: el elemento con más personalidad de la página. Es un aparato, así que se ve oscuro en los dos temas -->
-        <aside aria-labelledby="lector-titulo" class="rounded-aparato bg-pantalla p-5 text-niebla shadow-aparato md:p-7 dark:ring-1 dark:ring-white/10">
+        <aside id="lector" aria-labelledby="lector-titulo" class="rounded-aparato bg-pantalla p-5 text-niebla shadow-aparato md:p-7 dark:ring-1 dark:ring-white/10">
           <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/10 pb-4">
             <div class="flex items-center gap-3">
               <span class="grid size-9 place-items-center rounded-full bg-ambar text-tinta">
@@ -88,25 +88,32 @@
             <p class="text-sm text-niebla-suave">Seat León 1.6 de 2008</p>
           </div>
 
-          <div class="py-6">
-            <p class="font-lcd text-6xl tracking-wider text-fosforo md:text-7xl">P0171</p>
-            <h3 class="mt-4 font-display text-2xl font-semibold text-white">Mezcla demasiado pobre</h3>
-            <p class="mt-2 text-niebla-suave">Al motor le entra más aire del que espera. Lo más habitual es un manguito de vacío agrietado o el caudalímetro sucio.</p>
+          <!-- aria-live: cuando se cambia de código, el lector de pantalla anuncia la nueva lectura -->
+          <div class="py-6" aria-live="polite">
+            <p data-campo="codigo" class="font-lcd text-6xl tracking-wider text-fosforo md:text-7xl">P0171</p>
+            <h3 data-campo="titulo" class="mt-4 font-display text-2xl font-semibold text-white">Mezcla demasiado pobre</h3>
+            <p data-campo="explicacion" class="mt-2 text-niebla-suave">Al motor le entra más aire del que espera. Lo más habitual es un manguito de vacío agrietado o el caudalímetro sucio.</p>
           </div>
 
           <dl class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
             <div>
               <dt class="text-sm text-niebla-suave">Prisa</dt>
-              <dd class="mt-1 flex items-center gap-2 font-semibold text-pronto-claro">
+              <dd data-campo="prisa" class="mt-1 flex items-center gap-2 font-semibold text-pronto-claro">
                 <span class="size-2.5 shrink-0 rounded-full bg-current" aria-hidden="true"></span>
-                En unas semanas
+                <span data-campo="prisa-texto">En unas semanas</span>
               </dd>
             </div>
             <div>
               <dt class="text-sm text-niebla-suave">En el taller suele costar</dt>
-              <dd class="mt-1 font-semibold text-white">De 40 a 250 €</dd>
+              <dd data-campo="coste" class="mt-1 font-semibold text-white">De 40 a 250 €</dd>
             </div>
           </dl>
+
+          <!-- Los botones los crea src/lector.js: sin JavaScript se queda la lectura de P0171 y la página sigue teniendo sentido -->
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <p id="codigos-titulo" class="text-sm text-niebla-suave">Prueba con otros códigos</p>
+            <div data-codigos role="group" aria-labelledby="codigos-titulo" class="mt-3 flex flex-wrap gap-2"></div>
+          </div>
         </aside>
       </section>
 
