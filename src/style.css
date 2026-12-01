@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 /*
+  Modo oscuro por clase. Por defecto, en Tailwind v4 dark: usa la media query
+  prefers-color-scheme. Aquí lo redefinimos para que dark: se active cuando
+  <html> tiene la clase .dark, que es la que pone y quita src/tema.js.
+  :where() deja la especificidad a 0 para no pisar otras utilidades.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
   Sistema de diseño de Ralentí.
   Todo lo que es "marca" está aquí como token. En el HTML solo se usan
   utilidades generadas a partir de estos tokens (bg-papel, text-tinta,
@@ -80,12 +88,16 @@
     }
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-papel font-sans text-tinta antialiased;
+    @apply bg-papel font-sans text-tinta antialiased dark:bg-noche dark:text-niebla;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-carbono;
+    @apply outline-2 outline-offset-2 outline-carbono dark:outline-carbono-claro;
   }
 
   ::selection {
