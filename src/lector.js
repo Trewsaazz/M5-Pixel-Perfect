@@ -34,6 +34,10 @@ export function iniciarLector(lector) {
     const prisa = prisas[dato.prisa]
 
     pantalla.codigo.textContent = dato.codigo
+    // Para repetir una animación CSS hay que quitar la clase, forzar un reflow y volver a ponerla
+    pantalla.codigo.classList.remove('motion-safe:animate-lectura')
+    void pantalla.codigo.offsetWidth
+    pantalla.codigo.classList.add('motion-safe:animate-lectura')
     pantalla.titulo.textContent = dato.titulo
     pantalla.explicacion.textContent = dato.explicacion
     pantalla.coste.textContent = dato.coste
